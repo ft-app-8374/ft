@@ -561,6 +561,11 @@ textarea{resize:vertical;min-height:80px}
     <div class="chart-container"><canvas id="skinfold-chart"></canvas></div>
     <div id="measure-tap-info" class="muted small" style="text-align:center;margin-top:4px"></div>
   </div>
+  <div class="card">
+    <h3>Waist (cm)</h3>
+    <p class="muted small" style="margin:-4px 0 6px">Tape measure, not a calliper site.</p>
+    <div class="chart-container"><canvas id="waist-chart"></canvas></div>
+  </div>
 
   <div class="card">
     <h3>Where the fat came off</h3>
@@ -718,7 +723,7 @@ textarea{resize:vertical;min-height:80px}
 
 <!-- ════════════════ JAVASCRIPT ════════════════ -->
 <script>
-const APP_VERSION = 76;
+const APP_VERSION = 77;
 
 // Retired features. Dean stopped logging food (Aug 2026), so intake-derived views
 // have nothing to show. These hide the UI only — all stored data (daily[].foods,
@@ -2924,6 +2929,7 @@ const M = {
     draw('bodyfat-chart',  m => m.bodyFat,       {color:'#f59e0b', label:'%',  yPadding:1, decimals:1}, 'Need at least 2 body-fat readings');
     draw('leanmass-chart', m => leanMassOf(m),   {color:'#10b981', label:'kg', yPadding:1, decimals:1}, 'Need at least 2 lean-mass readings');
     draw('skinfold-chart', m => caliperSum(m),   {color:'#3b82f6', label:'mm', yPadding:5, decimals:0}, 'Need at least 2 calliper readings');
+    draw('waist-chart',    m => m.waist,         {color:'#8b5cf6', label:'cm', yPadding:2, decimals:1}, 'Need at least 2 waist readings');
     this.renderSiteCharts();
     this.renderBodyMap();
   },
