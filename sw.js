@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fittrack-v75';
+const CACHE_NAME = 'fittrack-v76';
 const ASSETS = [
   './index.html',
   './manifest.webmanifest',
